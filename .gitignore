@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.pyc.*
+.env
+streamlit_stdout.log
+streamlit_stderr.log

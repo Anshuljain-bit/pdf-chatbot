@@ -4,13 +4,14 @@ An AI-powered document assistant built with Streamlit, Gemini, LangChain, and FA
 
 ## Features
 
-- Grounded RAG workflow for document-based answers
-- Cached PDF indexing so repeated interactions stay fast
-- Chat-style interface with session memory
-- Document summary generation with suggested follow-up questions
-- Source chunk viewer with page references and similarity scores
-- Document insights panel showing pages, chunks, and word counts
-- Resettable conversation state for cleaner exploration
+- Advanced RAG controls with `Recursive` or `Semantic` chunking
+- Top-k retrieval plus retrieval mode (`Similarity` and `Diverse (MMR)`)
+- Metadata filtering by source file, input type, and page range
+- Multi-document indexing and cross-document querying in one workspace
+- Agent layer that routes each prompt to `search`, `summarize`, or `answer`
+- Hallucination-reduction flow with mandatory citations, confidence score, and explicit `I don't know` fallback
+- Source chunk viewer with source IDs (`S1`, `S2`), page references, and retrieval signals
+- Evaluation tab for baseline vs agentic comparison on custom test cases
 - Image upload support for `png`, `jpg`, `jpeg`, and `webp`
 - Automatic image-to-PDF conversion plus Gemini-based text extraction
 
@@ -25,13 +26,14 @@ An AI-powered document assistant built with Streamlit, Gemini, LangChain, and FA
 
 ## How It Works
 
-1. Upload a PDF or document image in the Streamlit app.
-2. PDFs are parsed directly, while images are converted to PDF and transcribed with Gemini.
-3. The extracted text is split into chunks.
-4. Chunks are embedded and stored in a FAISS vector index.
-5. Your question retrieves the most relevant chunks.
-6. Gemini answers using only the retrieved document context.
-7. The app shows the supporting source chunks for transparency.
+1. Upload one or more PDFs and/or document images.
+2. PDFs are parsed directly, while images are OCR-transcribed with Gemini.
+3. Text is chunked using recursive or semantic chunking.
+4. Chunks are embedded and stored in a shared FAISS index across all uploaded files.
+5. The agent decides whether to search, summarize, or answer.
+6. Retrieval applies metadata filters and top-k selection before generation.
+7. Responses include citations, confidence scoring, and strict `I don't know` handling when support is weak.
+8. Evaluation cases (`question || expected_answer`) can be run to compare baseline vs agentic quality.
 
 ## Setup
 
