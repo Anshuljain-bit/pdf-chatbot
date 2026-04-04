@@ -11,6 +11,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 import google.generativeai as genai
 import numpy as np
 import pandas as pd
+import altair as alt
 import streamlit as st
 import streamlit.components.v1 as components
 from dotenv import load_dotenv
@@ -1007,14 +1008,19 @@ def decide_agent_action(
     )
 
     routing_prompt = f"""
-You are a router for a document assistant agent.
-Choose exactly one action for the user query:
-- search: user asks to locate passages, keywords, mentions, or specific evidence.
-- summarize: user asks for overview, recap, brief, high-level synthesis, or action-item summary.
-- answer: user asks a direct question that needs explanation.
+You are an intelligent reasoning router for an advanced document assistant agent.
+Your task is to analyze the user query and chat history, then choose exactly one tactical action:
+- search: The query requires finding specific facts, locating passages, extracting keywords/numbers/mentions, or finding localized evidence.
+- summarize: The query asks for an overarching recap, high-level synthesis, list of action items, or generalized theme across the documents.
+- answer: The query asks a direct analytical question, comparison, or requires synthesizing an explanation from established knowledge.
+
+Edge Cases:
+- If the user greets you or asks for help, select 'answer'.
+- If the question contains multiple parts, select 'answer' as it is most versatile.
+- Always be highly defensive of hallucinations. If the query asks for something extremely specific, prefer 'search'.
 
 Return strict JSON only:
-{{"action": "search|summarize|answer", "reason": "short reason"}}
+{{"action": "search|summarize|answer", "reason": "A short reasoning for this choice"}}
 
 Recent chat:
 {recent_history}
@@ -2029,7 +2035,24 @@ def main() -> None:
             ),
         )
 
-        if st.button("Run evaluation suite", use_container_width=False):
+        col1, col2 = st.columns([1, 1])
+        with col1:
+            run_eval = st.button("Run evaluation suite", use_container_width=True)
+        with col2:
+            load_demo = st.button("Load Demo Cases", use_container_width=True)
+            
+        if load_demo:
+            demo_cases = (
+                "What dependencies are listed in requirements.txt? || Google Generative AI, LangChain, Streamlit, FAISS, and others.\\n"
+                "What chunking strategies are supported? || It supports Recursive and Semantic chunking.\\n"
+                "Is caching enabled for the FAISS index? || Yes, vectors are generated and indexed directly when files are processed.\\n"
+                "Which LLM model powers the text generation? || Gemini 2.5 Flash is used for routing, synthesis, and evaluation.\\n"
+                "How does the confidence score work? || It factors in semantic similarity, MMR distances, citation inclusion, and document scope coverage."
+            )
+            st.session_state.evaluation_input = demo_cases
+            st.rerun()
+
+        if run_eval:
             st.session_state.evaluation_input = raw_cases
             cases = parse_evaluation_cases(raw_cases)
             if not cases:
@@ -2062,7 +2085,30 @@ def main() -> None:
             delta_cols[1].metric("Quality Delta", f"{summary['quality_delta']:+.2f}%")
 
             eval_df = pd.DataFrame(eval_results["rows"])
+            st.markdown("#### Performance Breakdown")
             st.dataframe(eval_df, use_container_width=True)
+
+            st.markdown("#### Baseline vs. Agent Visual Dashboard")
+            chart_df = eval_df.melt(
+                id_vars=["Question"], 
+                value_vars=["Baseline Quality", "Agent Quality", "Baseline Accuracy", "Agent Accuracy"], 
+                var_name="Metric", 
+                value_name="Score"
+            )
+            
+            bars = alt.Chart(chart_df).mark_bar(cornerRadiusTopLeft=4, cornerRadiusTopRight=4).encode(
+                x=alt.X('Metric:N', title=None, axis=alt.Axis(labels=False, ticks=False)),
+                y=alt.Y('Score:Q', title='Score (%)', scale=alt.Scale(domain=[0, 100])),
+                color=alt.Color('Metric:N', scale=alt.Scale(scheme='tableau10')),
+                tooltip=['Question', 'Metric', 'Score'],
+                column=alt.Column('Question:N', header=alt.Header(labelOrient='bottom', titleOrient='top', labelAngle=-45, labelFontSize=10))
+            ).properties(
+                width=130,
+                height=320
+            ).configure_view(
+                stroke=None
+            )
+            st.altair_chart(bars, use_container_width=False)
         else:
             st.write("Run the evaluation suite to compare baseline and agentic response quality.")
 
