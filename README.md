@@ -1,6 +1,18 @@
 # Advanced PDF Chatbot
 
-An AI-powered document assistant built with Streamlit, Gemini, LangChain, and FAISS. Upload a PDF or document image, generate a quick overview, ask follow-up questions, and inspect the exact chunks used to answer each query.
+An agentic AI document assistant built with Streamlit, Gemini, LangChain, and FAISS.
+
+## Project Summary
+
+Advanced PDF Chatbot helps users upload PDFs or document images, ask natural-language questions, and get grounded answers with source citations.
+
+## Project Description
+
+This project uses a Retrieval-Augmented Generation (RAG) pipeline with configurable chunking, vector search, and metadata filtering to improve answer quality. It supports multi-document indexing, route-based agent behavior (`search`, `summarize`, `answer`), confidence scoring, and strict fallback behavior when evidence is weak.
+
+## About the Project
+
+The app is designed as a practical document intelligence workspace for students, researchers, and teams who need fast summarization, reliable Q&A, and transparent retrieval evidence in one interface.
 
 ## Features
 
