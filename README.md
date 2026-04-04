@@ -1,20 +1,20 @@
-# Advanced PDF Chatbot
+# Advanced PDF Chatbot 🤖📄
 
-An agentic AI document assistant built with Streamlit, Gemini, LangChain, and FAISS.
+An agentic AI document assistant built with Streamlit, Gemini, LangChain, and FAISS. 🚀
 
-## Project Summary
+## Project Summary ✨
 
-Advanced PDF Chatbot helps users upload PDFs or document images, ask natural-language questions, and get grounded answers with source citations.
+Advanced PDF Chatbot helps users upload PDFs or document images, ask natural-language questions, and get grounded answers with source citations. ✅
 
-## Project Description
+## Project Description 🧠
 
 This project uses a Retrieval-Augmented Generation (RAG) pipeline with configurable chunking, vector search, and metadata filtering to improve answer quality. It supports multi-document indexing, route-based agent behavior (`search`, `summarize`, `answer`), confidence scoring, and strict fallback behavior when evidence is weak.
 
-## About the Project
+## About the Project 🌍
 
 The app is designed as a practical document intelligence workspace for students, researchers, and teams who need fast summarization, reliable Q&A, and transparent retrieval evidence in one interface.
 
-## Features
+## Features 🔥
 
 - Advanced RAG controls with `Recursive` or `Semantic` chunking
 - Top-k retrieval plus retrieval mode (`Similarity` and `Diverse (MMR)`)
@@ -27,7 +27,7 @@ The app is designed as a practical document intelligence workspace for students,
 - Image upload support for `png`, `jpg`, `jpeg`, and `webp`
 - Automatic image-to-PDF conversion plus Gemini-based text extraction
 
-## Tech Stack
+## Tech Stack 🛠️
 
 - Python
 - Streamlit
@@ -36,7 +36,7 @@ The app is designed as a practical document intelligence workspace for students,
 - FAISS
 - HuggingFace Embeddings
 
-## How It Works
+## How It Works ⚙️
 
 1. Upload one or more PDFs and/or document images.
 2. PDFs are parsed directly, while images are OCR-transcribed with Gemini.
@@ -47,7 +47,7 @@ The app is designed as a practical document intelligence workspace for students,
 7. Responses include citations, confidence scoring, and strict `I don't know` handling when support is weak.
 8. Evaluation cases (`question || expected_answer`) can be run to compare baseline vs agentic quality.
 
-## Setup
+## Setup 🧩
 
 1. Create and activate a virtual environment.
 2. Install dependencies:
@@ -68,7 +68,7 @@ GOOGLE_API_KEY=your_api_key_here
 streamlit run app.py
 ```
 
-## Suggested Use Cases
+## Suggested Use Cases 💡
 
 - Study assistant for notes, books, scanned notes, and course material
 - Contract and policy review
